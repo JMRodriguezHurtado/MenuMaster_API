@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: MicroService Template For Lambda 
+Parameters:
+  Environment:
+    Type: String
+  Name:
+    Type: String
+  Version:
+    Type: String
+  MetricName:
+    Type: String
+    Default: Errors
+  Namespace:
+    Type: String
+    Default: AWS/Lambda
+  Statistic:
+    Type: String
+    Default: Sum
+  ComparisonOperator:
+    Type: String
+    Default: GreaterThanOrEqualToThreshold
+  Period:
+    Type: Number
+    Default: 300
+  EvaluationPeriods:
+    Type: Number
+    Default: 6
+  Threshold:
+    Type: Number
+    Default: 5
+  DatapointsToAlarm:
+    Type: Number
+    Default: 3
+Mappings:
+  Configuration:
+    dev:
+      MemorySize: 512
+      Timeout: 30
+      KeyId: 83ab2
+      ReservedConcurrentExecutions: 1
+      LambdaSecurityGroupIds:
+        - sg-013
+      LambdaSubnetIds:
+        - subnet-0a
+        - subnet-0d7
+        - subnet-01
+      CodeDeployRole: DevOpsCo
+      CodeDeployType: CodeDeplt.Lambda
+    
+
+Resources:
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+            Action:
+              - 'sts:AssumeRole'
+      Description: !Sub
+        - "Role for lambda ${Name}"
+        - {Name: !Ref Name}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      Path: /devops/
+      Policies:
+        - PolicyName: !Ref Name
+          PolicyDocument:
+            Version: 2012-10-17
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'lambda:InvokeFunction'
+                Resource: !Sub
+                  - 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:${Name}'
+                  - { Name: !Ref Name }
+      RoleName: !Ref Name
+      Tags:
+        - Key: "Type"
+          Value: "devops"
+  LambdaAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn: LambdaFunction
+    Properties:
+      AlarmName: !Ref Name
+      AlarmDescription: !Sub
+        - "Alarma para lambda ${FunctionName}"
+        - { FunctionName: !Ref Name }
+      AlarmActions:
+        - !Sub "arn:aws:sns:${AWS::Region}:${AWS::AccountId}:DevOps"
+      MetricName: !Ref MetricName
+      Namespace: !Ref Namespace
+      Statistic: !Ref Statistic
+      Period: !Ref Period
+      DatapointsToAlarm: !Ref DatapointsToAlarm
+      EvaluationPeriods: !Ref EvaluationPeriods
+      Threshold: !Ref Threshold
+      ComparisonOperator: !Ref ComparisonOperator
+      Dimensions:
+        - Name: FunctionName
+          Value:
+            Ref: LambdaFunction
+  LambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Ref Name
+      CodeUri: dist
+      Handler: GSUPAXRADARMainMenu::GSUPAXRADARMainMenu.API.LambdaResource::LambdaHandler
+      Runtime: dotnet8
+      MemorySize: !FindInMap [ Configuration, !Ref Environment, MemorySize ]
+      Timeout: !FindInMap [ Configuration, !Ref Environment, Timeout ]
+      Description: !Sub
+        - "Release Version ${Version}"
+        - { Version: !Ref Version }
+      Environment:
+        Variables:
+          AppName: !Ref Name
+          Environment: !Ref Environment
+          Version: !Ref Version
+      AutoPublishAlias: live
+      Role: !Sub
+        - "arn:aws:iam::${AWS::AccountId}:role/devops/${LambdaRole}"
+        - { LambdaRole: !Ref LambdaRole }
+      DeploymentPreference:
+        Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/service-role/DevOp"
+        Type: CodeDeployDefault.LambdaAllAtOnce
+      VpcConfig:
+        SecurityGroupIds: !FindInMap [ Configuration, !Ref Environment, LambdaSecurityGroupIds ]
+        SubnetIds: !FindInMap [ Configuration, !Ref Environment, LambdaSubnetIds ]

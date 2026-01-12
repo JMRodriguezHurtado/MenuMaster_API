@@ -1,0 +1,40 @@
+version: 0.2
+ 
+env:
+  exported-variables:
+    - APP_NAME
+    - APP_VERSION
+    - APP_ENVIRONMENT
+ 
+phases:
+  install:
+    runtime-versions:
+      dotnet: 8.0
+    commands:
+      - echo "Instalando dependencias .NET..."
+      - dotnet restore
+ 
+  pre_build:
+    commands:
+      - APP_NAME=$(sed -n 's:.*<appName>\(.*\)</appName>.*:\1:p' Directory.Build.props)
+      - echo "Layer Name $APP_NAME"
+      - APP_VERSION=$(sed -n 's:.*<appVersion>\(.*\)</appVersion>.*:\1:p' Directory.Build.props)
+      - echo "Layer Version $APP_VERSION"
+      - echo "Limpiando archivos de compilación previos..."
+      - dotnet clean
+ 
+  build:
+    commands:
+      - dotnet build --configuration Release 
+      - dotnet publish --configuration Release --output dist
+ 
+  post_build:
+    commands:
+      - aws cloudformation package --template-file template.yml --s3-bucket $BUCKET_NAME --output-template-file outputtemplate.yml --kms-key-id $KMS_KEY_ID --s3-prefix $APP_NAME/Artifacts
+ 
+ 
+artifacts:
+  files:
+    - template.yml
+    - outputtemplate.yml
+    - template.json
