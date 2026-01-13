@@ -1,7 +1,7 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
-using GSUPAXRADARMainMenu.Core.Interfaces;
+using MainMenu.Core.Interfaces;
 
-namespace GSUPAXRADARMainMenu.Core.Services
+namespace MainMenu.Core.Services
 {
     /// <summary>
     /// RoleValidationRule Class

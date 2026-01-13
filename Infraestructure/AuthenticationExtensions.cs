@@ -3,10 +3,10 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
-using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
+using MainMenu.API.DTO;
+using MainMenu.Core.Entities;
 
-namespace GSUPAXRADARMainMenu.Infraestructure
+namespace MainMenu.Infraestructure
 {
     /// <summary>
     /// Controlador AuthenticationExtensions

@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Options;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Interfaces;
-using GSUPAXRADARMainMenu.Core.Services;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Interfaces;
+using MainMenu.Core.Services;
 
-namespace GSUPAXRADARMainMenu.Application.Services
+namespace MainMenu.Application.Services
 {
     /// <summary>
     /// TransactionService Class

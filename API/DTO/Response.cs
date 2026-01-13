@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.API.DTO
+﻿namespace MainMenu.API.DTO
 {
     /// <summary>
     /// API Response

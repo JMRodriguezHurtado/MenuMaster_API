@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
-namespace GSUPAXRADARMainMenu.Infraestructure
+namespace MainMenu.Infraestructure
 {
     /// <summary>
     /// ConfigureSwaggerOptions
@@ -34,16 +34,16 @@ namespace GSUPAXRADARMainMenu.Infraestructure
         /// </summary>
         static OpenApiInfo CreateInfoForApiVersion(ApiVersionDescription description)
         {
-            string url = "https://upax.com.mx/";
+            string url = "https://menu.com.mx/";
             var info = new OpenApiInfo
             {
                 Version = "v1",
-                Title = "Upax|Radar - API Menu",
+                Title = "API Menu",
                 Description = "Servicio para obtener el Menu de un usuario.",
                 Contact = new OpenApiContact
                 {
-                    Name = "UPAX",
-                    Email = "contacto@upax.com.mx",
+                    Name = "MENU",
+                    Email = "contacto@menu.com.mx",
                     Url = new Uri(url)
                 }
             };

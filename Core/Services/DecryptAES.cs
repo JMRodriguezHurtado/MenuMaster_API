@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace GSUPAXRADARMainMenu.Core.Services
+namespace MainMenu.Core.Services
 {
     public class DecryptAES
     {

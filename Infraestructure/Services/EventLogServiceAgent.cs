@@ -3,11 +3,11 @@ using System.Net.Security;
 using Newtonsoft.Json;
 using RestSharp;
 using RestSharp.Authenticators.OAuth2;
-using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Interfaces;
+using MainMenu.API.DTO;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Interfaces;
 
-namespace GSUPAXRADARMainMenu.Infraestructure.Services
+namespace MainMenu.Infraestructure.Services
 {
     public class EventLogServiceAgent : IEventLogServiceAgent
     {

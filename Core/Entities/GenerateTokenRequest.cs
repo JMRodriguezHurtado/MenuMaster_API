@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.Core.Entities
+﻿namespace MainMenu.Core.Entities
 {
     /// <summary>
     /// GenerateTokenRequest Class Entity

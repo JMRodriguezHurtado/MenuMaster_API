@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.Application.DTO
+﻿namespace MainMenu.Application.DTO
 {
     /// <summary>
     /// MainMenuDto Data Transfer Object Class

@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.Core.Entities
+﻿namespace MainMenu.Core.Entities
 {
     public class SecurityKeys
     {

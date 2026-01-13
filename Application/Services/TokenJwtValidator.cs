@@ -1,7 +1,7 @@
-﻿using GSUPAXRADARMainMenu.Core.Interfaces;
-using GSUPAXRADARMainMenu.Core.Services;
+﻿using MainMenu.Core.Interfaces;
+using MainMenu.Core.Services;
 
-namespace GSUPAXRADARMainMenu.Application.Services
+namespace MainMenu.Application.Services
 {
     /// <summary>
     /// TokenJwtValidator Class

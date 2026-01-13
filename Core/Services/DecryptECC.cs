@@ -1,7 +1,7 @@
 ﻿using System.Text;
 using System.Security.Cryptography;
 
-namespace GSUPAXRADARMainMenu.Core.Services
+namespace MainMenu.Core.Services
 {
     public class DecryptECC
     {

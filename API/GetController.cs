@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using GSUPAXRADARMainMenu.Application.Services;
-using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Application.DTO;
+using MainMenu.Application.Services;
+using MainMenu.API.DTO;
+using MainMenu.Application.DTO;
 
-namespace GSUPAXRADARMainMenu.API
+namespace MainMenu.API
 {
     /// <summary>
     /// GetController Class

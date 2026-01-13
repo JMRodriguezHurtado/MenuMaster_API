@@ -1,6 +1,6 @@
-﻿using GSUPAXRADARMainMenu.Infraestructure;
+﻿using MainMenu.Infraestructure;
 
-namespace GSUPAXRADARMainMenu.API
+namespace MainMenu.API
 {
     /// <summary>
     /// Configure Class

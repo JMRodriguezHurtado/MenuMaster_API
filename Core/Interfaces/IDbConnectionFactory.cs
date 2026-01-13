@@ -1,6 +1,6 @@
 ﻿using System.Data;
 
-namespace GSUPAXRADARMainMenu.Core.Interfaces
+namespace MainMenu.Core.Interfaces
 {
     public interface IDbConnectionFactory
     {

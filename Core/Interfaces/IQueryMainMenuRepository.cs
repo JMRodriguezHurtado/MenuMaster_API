@@ -1,7 +1,7 @@
-﻿using GSUPAXRADARMainMenu.Application.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
+﻿using MainMenu.Application.DTO;
+using MainMenu.Core.Entities;
 
-namespace GSUPAXRADARMainMenu.Core.Interfaces
+namespace MainMenu.Core.Interfaces
 {
     /// <summary>
     /// IQueryMainMenuRepository Contract

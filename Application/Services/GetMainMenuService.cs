@@ -1,7 +1,7 @@
-﻿using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Application.DTO;
+﻿using MainMenu.API.DTO;
+using MainMenu.Application.DTO;
 
-namespace GSUPAXRADARMainMenu.Application.Services
+namespace MainMenu.Application.Services
 {
     /// <summary>
     /// GetMainMenuService Class

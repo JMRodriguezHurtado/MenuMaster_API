@@ -1,8 +1,8 @@
 ﻿using System.Data;
 using System.Data.SqlClient;
-using GSUPAXRADARMainMenu.Core.Interfaces;
+using MainMenu.Core.Interfaces;
 
-namespace GSUPAXRADARMainMenu.Infraestructure.Data
+namespace MainMenu.Infraestructure.Data
 {
     public class DbConnectionFactory : IDbConnectionFactory
     {

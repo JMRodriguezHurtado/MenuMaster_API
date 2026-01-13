@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
-using GSUPAXRADARMainMenu.Application.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Interfaces;
+using MainMenu.Application.DTO;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Interfaces;
 
-namespace GSUPAXRADARMainMenu.Application.Services
+namespace MainMenu.Application.Services
 {
     /// <summary>
     /// QueryMainMenuService Class

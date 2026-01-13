@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.Infraestructure.Data
+﻿namespace MainMenu.Infraestructure.Data
 {
     public class CreateMainMenuRepository
     {

@@ -1,13 +1,13 @@
 ﻿using Amazon.Lambda.Core;
-using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Application.Services;
-using GSUPAXRADARMainMenu.Core.Entities;
+using MainMenu.API.DTO;
+using MainMenu.Application.Services;
+using MainMenu.Core.Entities;
 using Microsoft.VisualBasic;
 using System;
 using System.ComponentModel;
 
 [assembly: LambdaSerializer(typeof(Amazon.Lambda.Serialization.Json.JsonSerializer))]
-namespace GSUPAXRADARMainMenu.API
+namespace MainMenu.API
 {
     /// <summary>
     /// LambdaResource Class Lambda

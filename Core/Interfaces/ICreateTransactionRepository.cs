@@ -1,6 +1,6 @@
-﻿using GSUPAXRADARMainMenu.Core.Entities;
+﻿using MainMenu.Core.Entities;
 
-namespace GSUPAXRADARMainMenu.Core.Interfaces
+namespace MainMenu.Core.Interfaces
 {
     /// <summary>
     /// ICreateTransactionRepository Contract

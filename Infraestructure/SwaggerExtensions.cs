@@ -4,7 +4,7 @@ using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Reflection;
 
-namespace GSUPAXRADARMainMenu.Infraestructure
+namespace MainMenu.Infraestructure
 {
     /// <summary>
     /// SwaggerExtensions Class

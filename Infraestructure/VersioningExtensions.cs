@@ -1,6 +1,6 @@
 ﻿using Asp.Versioning;
 
-namespace GSUPAXRADARMainMenu.Infraestructure
+namespace MainMenu.Infraestructure
 {
     /// <summary>
     /// VersioningExtensions

@@ -1,7 +1,7 @@
-﻿using GSUPAXRADARMainMenu.API.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
+﻿using MainMenu.API.DTO;
+using MainMenu.Core.Entities;
 
-namespace GSUPAXRADARMainMenu.Core.Interfaces
+namespace MainMenu.Core.Interfaces
 {
     public interface IEventLogServiceAgent
     {

@@ -1,12 +1,12 @@
-﻿using GSUPAXRADARMainMenu.Application.DTO;
-using GSUPAXRADARMainMenu.Application.Services;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Interfaces;
-using GSUPAXRADARMainMenu.Core.Services;
-using GSUPAXRADARMainMenu.Infraestructure.Data;
-using GSUPAXRADARMainMenu.Infraestructure.Services;
+﻿using MainMenu.Application.DTO;
+using MainMenu.Application.Services;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Interfaces;
+using MainMenu.Core.Services;
+using MainMenu.Infraestructure.Data;
+using MainMenu.Infraestructure.Services;
 
-namespace GSUPAXRADARMainMenu.Infraestructure
+namespace MainMenu.Infraestructure
 {
     /// <summary>
     /// InjectionFactory Class

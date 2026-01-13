@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Options;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Services;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Services;
 
-namespace GSUPAXRADARMainMenu.Application.Services
+namespace MainMenu.Application.Services
 {
     /// <summary>
     /// Clase para manejo de servicios

@@ -1,5 +1,5 @@
 using NLog.Extensions.Logging;
-using GSUPAXRADARMainMenu.Infraestructure;
+using MainMenu.Infraestructure;
 
 var factory = new LoggerFactory();
 ILogger _logger = factory.CreateLogger("Program");
@@ -27,7 +27,7 @@ builder.Services.AddCors(options => {
         policy.WithOrigins("http://localhost:3000", "http://10.199.128.22", "https://10.199.128.22")
               .AllowAnyHeader()
               .AllowAnyMethod()
-              // Permite el envío de credenciales (cookies, encabezados de autorización, etc.)
+              // Permite el envï¿½o de credenciales (cookies, encabezados de autorizaciï¿½n, etc.)
               .AllowCredentials();
     });
 });

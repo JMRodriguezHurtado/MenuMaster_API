@@ -1,10 +1,10 @@
 ﻿using System.Data;
 using Dapper;
-using GSUPAXRADARMainMenu.Application.DTO;
-using GSUPAXRADARMainMenu.Core.Entities;
-using GSUPAXRADARMainMenu.Core.Interfaces;
+using MainMenu.Application.DTO;
+using MainMenu.Core.Entities;
+using MainMenu.Core.Interfaces;
 
-namespace GSUPAXRADARMainMenu.Infraestructure.Data
+namespace MainMenu.Infraestructure.Data
 {
     /// <summary>
     /// Implementación de los métodos de accesso a base de datos

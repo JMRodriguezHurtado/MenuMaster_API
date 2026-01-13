@@ -1,4 +1,4 @@
-﻿namespace GSUPAXRADARMainMenu.Infraestructure
+﻿namespace MainMenu.Infraestructure
 {
     public class LoggerManager
     {
